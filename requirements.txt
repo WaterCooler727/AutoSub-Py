@@ -1,0 +1,46 @@
+# ============================================================================
+# AutoSub Pro - Dependencies
+# Python 3.10+
+# ============================================================================
+# Install all: pip install -r requirements.txt
+
+# =========================
+# CORE (Required)
+# =========================
+# Whisper transcription (fast implementation)
+faster-whisper>=1.0.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# YAML configuration
+pyyaml>=6.0
+
+# =========================
+# NLP (Optional)
+# =========================
+# NOTA: spaCy 3.x NÃO é compatível com Python 3.14 (usa pydantic v1 internamente).
+# O sistema usa NLTK como fallback automaticamente.
+
+# NLTK fallback para NLP básico
+nltk>=3.8.0
+
+# =========================
+# GPU Support (Optional)
+# =========================
+# Descomente para aceleração NVIDIA GPU:
+# torch>=2.0.0
+# nvidia-cublas-cu11>=11.10.3.66
+# nvidia-cudnn-cu11>=8.5.0.96
+
+# ============================================================================
+# INSTALLATION GUIDE
+# ============================================================================
+#
+# 1. Instalação básica (CPU):
+#    pip install -r requirements.txt
+#
+# 2. Para GPU (NVIDIA):
+#    pip install torch --index-url https://download.pytorch.org/whl/cu118
+#
+# ============================================================================

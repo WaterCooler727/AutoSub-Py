@@ -1,0 +1,207 @@
+# ============================================================================
+# AutoSub Pro - Configuration File
+# ============================================================================
+# This file controls all settings for subtitle generation and retention editing.
+# Edit values below to customize your workflow.
+
+# ----------------------------------------------------------------------------
+# TRANSCRIPTION SETTINGS
+# ----------------------------------------------------------------------------
+transcription:
+  # Language code for audio transcription
+  # Common codes: pt (Portuguese), en (English), es (Spanish), fr (French)
+  # ja (Japanese), ko (Korean), zh (Chinese), de (German), it (Italian)
+  language: "pt"
+
+  # Whisper model to use
+  # Options: tiny, base, small, medium, large-v3
+  # Smaller = faster but less accurate, Larger = slower but more accurate
+  model: "base"
+
+  # Device for processing
+  # Options: auto, cpu, cuda (for NVIDIA GPU)
+  device: "auto"
+
+  # Enable word-level timestamps (required for retention editing)
+  word_timestamps: true
+
+  # Voice Activity Detection filter (removes silence)
+  vad_filter: true
+
+# ----------------------------------------------------------------------------
+# RETENTION EDITING SETTINGS
+# ----------------------------------------------------------------------------
+retention:
+  # Enable retention editing features
+  enabled: true
+
+  # Style preset to use
+  # Options: tiktok_viral, youtube_shorts, instagram_reels, minimal, custom
+  preset: "tiktok_viral"
+
+  # Maximum words per subtitle segment
+  # Recommended: 1-2 for TikTok, 2-3 for YouTube Shorts
+  max_words_per_segment: 2
+
+  # Segment duration range in seconds
+  segment_duration:
+    min: 0.4
+    max: 0.8
+
+  # Ideal words per second (for retention score calculation)
+  ideal_wps: 2.5
+
+# ----------------------------------------------------------------------------
+# NLP / KEYWORD DETECTION
+# ----------------------------------------------------------------------------
+nlp:
+  # Enable NLP keyword detection
+  enabled: true
+
+  # Keyword detection sensitivity
+  # Options: low, medium, high
+  # low = only very obvious keywords, high = more keywords detected
+  sensitivity: "medium"
+
+  # Use spaCy for better accuracy (requires spaCy installation)
+  # If false, uses rule-based fallback
+  use_spacy: true
+
+  # spaCy model to use (if use_spacy is true)
+  # Options: pt_core_news_sm, pt_core_news_md, pt_core_news_lg
+  spacy_model: "pt_core_news_sm"
+
+# ----------------------------------------------------------------------------
+# STYLING OPTIONS
+# ----------------------------------------------------------------------------
+styling:
+  # Enable styling metadata in output
+  metadata_enabled: true
+
+  # Default colors (hex format)
+  colors:
+    normal: "#FFFFFF"       # White - regular text
+    emphasis: "#FFFF00"     # Yellow - important words
+    strong: "#FF6600"       # Orange - action words
+    emotion: "#FF0000"      # Red - emotional words
+    number: "#00FFFF"       # Cyan - numbers
+    name: "#FF00FF"         # Magenta - proper nouns
+
+  # Text sizes
+  sizes:
+    normal: "normal"
+    emphasis: "large"
+    strong: "extra-large"
+
+  # Default animations
+  animations:
+    default: "pop"
+    emphasis: "bounce"
+    emotion: "shake"
+    number: "zoom"
+
+  # Text formatting
+  font_weight: "bold"       # normal, bold
+  position: "center"        # top, center, bottom
+  outline: true             # Add black outline for readability
+  outline_color: "#000000"
+
+# ----------------------------------------------------------------------------
+# OUTPUT SETTINGS
+# ----------------------------------------------------------------------------
+output:
+  # Generate standard SRT file
+  standard_srt: true
+
+  # Generate styled SRT with metadata
+  styled_srt: true
+
+  # Generate keywords list for review
+  keywords_list: true
+
+  # Generate statistics report (JSON)
+  report_json: true
+
+  # Generate plain text transcription
+  plain_text: false
+
+  # Export formats for video editors
+  exports:
+    davinci_resolve: true   # EDL markers + Fusion script
+    capcut: true            # CapCut JSON
+    premiere: true          # Markers TSV + MOGRT JSON
+    generic_xml: true       # Universal XML
+    ass_subtitles: true     # ASS/SSA format
+
+# ----------------------------------------------------------------------------
+# BATCH PROCESSING
+# ----------------------------------------------------------------------------
+batch:
+  # Enable parallel processing for multiple files
+  parallel: true
+
+  # Maximum concurrent processes
+  max_workers: 4
+
+  # Generate summary report for batch jobs
+  summary_report: true
+
+  # Continue on error (don't stop batch if one file fails)
+  continue_on_error: true
+
+# ----------------------------------------------------------------------------
+# QUALITY ASSURANCE
+# ----------------------------------------------------------------------------
+quality:
+  # Enable QA checks
+  enabled: true
+
+  # Flag segments with more than N words
+  max_words_warning: 3
+
+  # Flag segments shorter than N seconds
+  min_duration_warning: 0.3
+
+  # Flag low confidence transcriptions (0.0 - 1.0)
+  confidence_threshold: 0.7
+
+  # Check for missing punctuation
+  check_punctuation: true
+
+# ----------------------------------------------------------------------------
+# PERFORMANCE
+# ----------------------------------------------------------------------------
+performance:
+  # Cache transcriptions for faster re-processing
+  cache_enabled: true
+
+  # Cache directory (relative to video location)
+  cache_dir: ".autosub_cache"
+
+  # Show progress bar
+  progress_bar: true
+
+  # Show ETA during processing
+  show_eta: true
+
+# ----------------------------------------------------------------------------
+# CUSTOM PRESETS
+# ----------------------------------------------------------------------------
+# Define your own style presets here
+custom_presets:
+  my_preset:
+    name: "My Custom Preset"
+    default_color: "#FFFFFF"
+    emphasis_color: "#00FF00"
+    strong_color: "#0088FF"
+    emotion_color: "#FF0088"
+    default_size: "normal"
+    emphasis_size: "large"
+    default_animation: "fade"
+    emphasis_animation: "pop"
+    position: "bottom"
+    font_weight: "bold"
+    outline: true
+    max_words: 3
+    min_duration: 0.5
+    max_duration: 1.0

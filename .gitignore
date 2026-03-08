@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos temporários
+*.wav
+*_temp_audio.wav
+
+# Modelos Whisper (baixados automaticamente)
+.cache/
+
+# Arquivos de vídeo de teste
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.flv
+*.wmv
+
+# Generated output files
+*.srt
+*.txt
+!requirements.txt
+
+# Logs
+*.log
+
+# AutoSub cache
+.autosub_cache/
+
+# Claude Code local settings
+.claude/
